@@ -1,0 +1,21 @@
+# Environment
+.env
+
+# Moodle core (external dependency)
+moodle/
+
+# Moodle runtime data
+moodledata/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+
+# Moodle build artifacts
+/theme/*/style/
+theme/*/amd/build/
+
+# Logs
+*.log
