@@ -29,6 +29,7 @@ services:
     volumes:
       - ${MOODLE_CODE_PATH}:/var/www/html
       - ${MOODLE_DATA_PATH}:/var/www/moodledata
+      - ./mdev_simple:/var/www/html/theme/mdev_simple
       - nodemodules:/var/www/html/node_modules
     networks:
       - moodlenet
@@ -41,6 +42,7 @@ services:
       - moodle
     volumes:
       - ${MOODLE_CODE_PATH}:/var/www/html
+      - ./mdev_simple:/var/www/html/theme/mdev_simple
       - nodemodules:/var/www/html/node_modules
     networks:
       - moodlenet
