@@ -4,6 +4,9 @@
 # Moodle core (external dependency)
 moodle/
 
+# Reference theme (not part of build)
+nice/
+
 # Moodle runtime data
 moodledata/
 
