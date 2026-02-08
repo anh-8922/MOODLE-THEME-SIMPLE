@@ -11,8 +11,6 @@ The goal is to provide a **clean, repeatable, and interview-ready setup** that w
 Make sure you have the following installed on your machine:
 
 - Docker Desktop (includes Docker Engine + Docker Compose v2)
-- Git
-- A modern browser (Chrome / Firefox)
 
 Verify:
 
@@ -33,10 +31,10 @@ mdev_theme_simple/
 ├── docker-compose.yml
 ├── .env.example
 ├── .env
-├── Makefile
 ├── moodle/        # Moodle core (git clone)
+   └── theme/      # Custom theme lives inside moodle/theme/
 ├── moodledata/    # Moodle data directory
-└── theme/         # Custom theme lives inside moodle/theme/
+    
 ```
 
 > ⚠️ `moodledata/` and `.env` should **not** be committed to version control.
@@ -55,23 +53,8 @@ cp .env.example .env
 
 Default values (development):
 
-```env
-PROJECT_NAME=mdev_theme_simple
+```
 
-MOODLE_WWWROOT=http://localhost:8081
-MOODLE_DOCKER_PHP_VERSION=8.2
-
-DB_TYPE=mariadb
-DB_HOST=db
-DB_NAME=moodle
-DB_USER=moodle
-DB_PASSWORD=moodle
-DB_ROOT_PASSWORD=root
-
-MOODLE_PORT=8081
-
-MOODLE_CODE_PATH=./moodle
-MOODLE_DATA_PATH=./moodledata
 ```
 
 ---
@@ -156,44 +139,10 @@ Node modules are stored in a **named Docker volume** and are not committed.
 
 ---
 
-## 8. Useful Makefile Commands
-
-```bash
-make up        # Start containers
-make down      # Stop containers
-make shell     # Shell into Moodle container
-make build     # Build SCSS + AMD JS
-make watch     # Watch SCSS changes
-make reset     # Full reset (containers + volumes)
-```
 
 ---
 
-## 9. Common Issues & Fixes
-
-### 403 Forbidden / "You don't have permission"
-
-Cause:
-- `./moodle` directory is empty or missing `index.php`
-
-Fix:
-- Re-clone Moodle core (see section 4)
-
----
-
-### Container name not found
-
-Always prefer:
-
-```bash
-docker compose exec moodle bash
-```
-
-Instead of hardcoding container names.
-
----
-
-## 10. Next Steps
+## 8. Next Steps
 
 - Enable the custom theme in Moodle admin
 - Create `theme/mdev_theme_simple`
