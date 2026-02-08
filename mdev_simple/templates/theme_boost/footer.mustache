@@ -1,0 +1,30 @@
+{{!
+    @template theme_boost/footer
+
+    Custom footer for mdev_simple theme.
+}}
+
+<footer id="page-footer" class="mdev-footer">
+    <div class="mdev-footer__inner">
+        <div class="mdev-footer__brand">
+            <strong>MOON 101</strong>
+            <span>Introduction to Lunar Science</span>
+        </div>
+        <div class="mdev-footer__links">
+            <div class="logininfo">
+                {{{ output.login_info }}}
+            </div>
+            {{{ output.standard_footer_html }}}
+        </div>
+        <div class="mdev-footer__copy">
+            &copy; 2026 King's College London. All rights reserved.
+        </div>
+    </div>
+    {{{ output.standard_end_of_body_html }}}
+
+    <div class="footer-content-debugging footer-dark bg-dark text-light">
+        <div class="container-fluid footer-dark-inner">
+            {{{ output.debug_footer_html }}}
+        </div>
+    </div>
+</footer>

@@ -168,6 +168,20 @@
                 </div>
             </div>
         </div>
+        {{#coursetutor}}
+        <div class="mdev-tutor">
+            <div class="mdev-tutor__inner">
+                <h2 class="mdev-tutor__heading">Meet the course tutor</h2>
+                <div class="mdev-tutor__card">
+                    <img class="mdev-tutor__avatar" src="{{picture}}" alt="{{fullname}}">
+                    <div class="mdev-tutor__info">
+                        <a class="mdev-tutor__name" href="{{profileurl}}">{{fullname}}</a>
+                        <div class="mdev-tutor__bio">{{{description}}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{/coursetutor}}
         {{> theme_boost/footer }}
     </div>
     {{{ output.standard_after_main_region_html }}}

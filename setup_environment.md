@@ -2,8 +2,6 @@
 
 This document describes how to set up the local development environment for **mdev_theme_simple**, a custom Moodle theme, using Docker Compose.
 
-The goal is to provide a **clean, repeatable, and interview-ready setup** that works across machines.
-
 ---
 
 ## 1. Prerequisites
@@ -17,7 +15,6 @@ Verify:
 ```bash
 docker --version
 docker compose version
-git --version
 ```
 
 ---
@@ -29,44 +26,48 @@ After cloning the repository, your root directory should look like this:
 ```text
 mdev_theme_simple/
 ├── docker-compose.yml
-├── .env.example
 ├── .env
-├── moodle/        # Moodle core (git clone)
-   └── theme/      # Custom theme lives inside moodle/theme/
-├── moodledata/    # Moodle data directory
-    
+├── mdev_simple/       # Custom theme (mounted into Moodle via Docker)
+├── moodle/            # Moodle core (git clone, not committed)
+└── moodledata/        # Moodle data directory (not committed)
 ```
 
-> ⚠️ `moodledata/` and `.env` should **not** be committed to version control.
+> The theme folder `mdev_simple/` is bind-mounted into `moodle/theme/mdev_simple` at runtime via `docker-compose.yml`. You do **not** need to copy it manually.
 
 ---
 
 ## 3. Environment Variables
 
-### 3.1 Create `.env`
-
-Copy the example file:
-
-```bash
-cp .env.example .env
-```
-
-Default values (development):
+Create a `.env` file in the project root with the following values:
 
 ```
+PROJECT_NAME=mdev_theme_simple
 
+MOODLE_WWWROOT=http://localhost:8081
+MOODLE_DOCKER_PHP_VERSION=8.2
+
+DB_TYPE=mariadb
+DB_HOST=db
+DB_NAME=moodle
+DB_USER=moodle
+DB_PASSWORD=<your_password>
+DB_ROOT_PASSWORD=<your_root_password>
+
+MOODLE_PORT=8081
+
+MOODLE_CODE_PATH=./moodle
+MOODLE_DATA_PATH=./moodledata
 ```
+
+> `.env` should **not** be committed to version control.
 
 ---
 
 ## 4. Clone Moodle Core
 
-The Moodle container bind-mounts the `./moodle` directory. This directory **must contain Moodle core**, otherwise Apache will return a 403 error.
-
 From the project root:
 
 ```bash
-rm -rf ./moodle
 git clone -b MOODLE_405_STABLE https://github.com/moodle/moodle.git moodle
 ```
 
@@ -80,8 +81,6 @@ ls moodle/index.php
 
 ## 5. Start Docker Containers
 
-Bring the stack up:
-
 ```bash
 docker compose up -d
 ```
@@ -93,16 +92,15 @@ docker compose ps
 ```
 
 You should see:
-- `db` (MariaDB)
-- `moodle` (Apache + PHP + Node + Grunt)
+- `mdev_theme_simple-db` (MariaDB)
+- `mdev_theme_simple-web` (Apache + PHP)
+- `mdev_theme_simple-node` (Node.js)
 
 ---
 
 ## 6. Access Moodle
 
-Open in your browser:
-
-👉 http://localhost:8081
+Open in your browser: http://localhost:8081
 
 You should see the Moodle installation screen.
 
@@ -111,48 +109,26 @@ Database settings during install:
 - **DB host**: `db`
 - **DB name**: `moodle`
 - **DB user**: `moodle`
-- **DB password**: `moodle`
+- **DB password**: (value from your `.env`)
 
 ---
 
-## 7. Node, Grunt, and Frontend Builds
+## 7. Enable the Theme
 
-Node.js, npm, and Grunt are already included in the Moodle Docker image.
+After Moodle installation:
 
-To verify:
+1. Go to **Site administration > Appearance > Themes > Theme selector**
+2. Select **mdev_simple**
+3. Purge caches if needed: **Site administration > Development > Purge all caches**
+
+---
+
+## 8. Node and Frontend Builds
+
+Node.js and npm are available in the `node` container:
 
 ```bash
-docker compose exec moodle bash -lc "node -v && npm -v && grunt --version"
+docker compose exec node bash -lc "node -v && npm -v"
 ```
-
-### Build assets (SCSS + AMD JS)
-
-```bash
-make build
-```
-
-This runs:
-- `grunt css`
-- `grunt amd`
 
 Node modules are stored in a **named Docker volume** and are not committed.
-
----
-
-
----
-
-## 8. Next Steps
-
-- Enable the custom theme in Moodle admin
-- Create `theme/mdev_theme_simple`
-- Implement layouts, templates, and modular SCSS
-- Map UI to the provided prototype designs
-
----
-
-This setup prioritises:
-- Reproducibility
-- Clean separation of concerns
-- Alignment with Moodle development best practices
-

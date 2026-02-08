@@ -238,15 +238,20 @@ div[data-region="mainpage"] {
     margin-left: 0;
 }
 
-.btn.btn-icon.icons-collapse-expand, a#collapsesections {
+a#collapsesections, .activity-wrapper .divider , #region-main > h2 {
     display: none;
-}
-.glossarycategoryheader * , table.glossarypost.dictionary * {
-    border: none;
 }
 
-#region-main > h2 {
-    display: none;
+.block_settings.card {
+    overflow: unset;
+}
+
+.activity-wrapper .divider{
+    display: none !important;
+}
+
+.glossarycategoryheader * , table.glossarypost.dictionary * {
+    border: none;
 }
 
 #region-main h2 {
@@ -254,7 +259,16 @@ div[data-region="mainpage"] {
 }
 
 .activity-item, .activity-icon {
-    padding: 0.25rem
+    padding: 0
+}
+
+body.mdev-is-courseview ul.section[data-for="cmlist"]>li.activity .activityiconcontainer img {
+    height: 30px;
+} 
+
+.mdev-quicklinks__list {
+    list-style-type: none;
+    line-height: 3;
 }
 
 /* ----------------------------------------------------------
@@ -269,4 +283,144 @@ body.mdev-is-courseview .mdev-section-summary img {
     height: auto;
     border-radius: var(--mdev-radius);
     object-fit: cover;
+}
+
+/* ----------------------------------------------------------
+   Scroll-to-top button
+   ---------------------------------------------------------- */
+.mdev-scrolltop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #0050ff;
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 1050;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mdev-scrolltop--visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mdev-scrolltop:hover {
+    background: #003dbf;
+}
+
+/* ----------------------------------------------------------
+   Meet the course tutor
+   ---------------------------------------------------------- */
+.mdev-tutor {
+    padding: 2rem 1.5rem;
+    max-width: 900px;
+    margin: 2rem auto 0;
+}
+
+.mdev-tutor__heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 1.5rem;
+}
+
+.mdev-tutor__card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.mdev-tutor__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #e6e8ef;
+}
+
+.mdev-tutor__name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0a6fe3;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.mdev-tutor__name:hover {
+    text-decoration: underline;
+}
+
+.mdev-tutor__bio p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #30364a;
+    margin: 0 0 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .mdev-tutor__card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ----------------------------------------------------------
+   Footer
+   ---------------------------------------------------------- */
+.mdev-footer {
+    background: #1a1a2e;
+    color: #b0b3c0;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    font-size: 0.875rem;
+}
+
+.mdev-footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.mdev-footer__brand strong {
+    color: #fff;
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.mdev-footer__links a {
+    color: #7eb8ff;
+    text-decoration: none;
+}
+
+.mdev-footer__links a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.mdev-footer__copy {
+    color: #667085;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .mdev-footer__inner {
+        flex-direction: column;
+        text-align: center;
+    }
 }

@@ -151,6 +151,26 @@ $regionmainsettingsmenu = $buildregionmainsettings ? $OUTPUT->region_main_settin
 $header = $PAGE->activityheader;
 $headercontent = $header->export_for_template($renderer);
 
+// Build course tutor data for course pages.
+$coursetutor = false;
+if ($iscourseview) {
+    $course = $PAGE->course;
+    // Get the first enrolled teacher.
+    $context = context_course::instance($course->id);
+    $teachers = get_enrolled_users($context, 'moodle/course:update', 0, 'u.*', 'u.lastname', 0, 1);
+    if (!empty($teachers)) {
+        $teacher = reset($teachers);
+        $userpicture = new user_picture($teacher);
+        $userpicture->size = 100;
+        $coursetutor = [
+            'fullname' => fullname($teacher),
+            'picture' => $userpicture->get_url($PAGE)->out(false),
+            'profileurl' => (new moodle_url('/user/profile.php', ['id' => $teacher->id]))->out(false),
+            'description' => format_text($teacher->description ?? '', $teacher->descriptionformat ?? FORMAT_HTML),
+        ];
+    }
+}
+
 $templatecontext = [
     'sitename' => format_string(
         $SITE->shortname,
@@ -175,6 +195,7 @@ $templatecontext = [
     'overflow' => $overflow,
     'headercontent' => $headercontent,
     'addblockbutton' => $addblockbutton,
+    'coursetutor' => $coursetutor,
 ];
 
 echo $OUTPUT->render_from_template('theme_boost/drawers', $templatecontext);
