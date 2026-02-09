@@ -7,9 +7,102 @@
    Design tokens
    ---------------------------------------------------------- */
 :root {
+    /* Brand */
+    --mdev-primary: #005ad2;
+    --mdev-primary-hover: #003dbf;
+    --mdev-accent: #0a6fe3;
+    --mdev-accent-light: #7eb8ff;
+
+    /* Text */
+    --mdev-text-dark: #1a1a2e;
+    --mdev-text-body: #30364a;
+    --mdev-text-secondary: #4a4f63;
+    --mdev-text-muted: #667085;
+    --mdev-text-light: #b0b3c0;
+
+    /* Surfaces */
+    --mdev-bg-white: #fff;
+    --mdev-bg-light: #f8f9fb;
+    --mdev-bg-light-hover: #f0f2f6;
+    --mdev-bg-dark: #1a1a2e;
+    --mdev-bg-gradient-mid: #00b9e1;
+    --mdev-bg-smoke: #f8f9fa;
+
+    /* Borders */
+    --mdev-border-color: rgba(0, 0, 0, 0.08);
+    --mdev-border-color-hover: rgba(0, 0, 0, 0.25);
+    --mdev-border-subtle: #e6e8ef;
+    --mdev-border: 1px solid var(--mdev-border-color);
+    --mdev-border-hover: 1px solid var(--mdev-border-color-hover);
+
+    /* Radius */
     --mdev-radius: 12px;
-    --mdev-border: 1px solid rgba(0, 0, 0, 0.08);
-    --mdev-border-hover: 1px solid rgba(0, 0, 0, 0.18);
+    --mdev-radius-sm: 8px;
+    --mdev-radius-pill: 20px;
+}
+
+/* ----------------------------------------------------------
+   Global overrides
+   ---------------------------------------------------------- */
+.main-inner,
+.header-maxwidth,
+.secondary-navigation .navigation .nav-tabs {
+    max-width: 100% !important;
+}
+
+.breadcrumb {
+    margin-left: 0;
+}
+
+a#collapsesections,
+.activity-wrapper .divider,
+#region-main > h2 {
+    display: none;
+}
+
+.activity-wrapper .divider {
+    display: none !important;
+}
+
+.block_settings.card {
+    overflow: unset;
+}
+
+.glossarycategoryheader *,
+table.glossarypost.dictionary * {
+    border: none;
+}
+
+#region-main h2 {
+    margin-left: 1rem;
+}
+
+.activity-item,
+.activity-icon {
+    padding: 0;
+}
+
+img.activityicon {
+    height: 30px !important
+}
+
+ul.section[data-for="cmlist"] {
+    margin: 1rem !important;
+}
+
+/* ----------------------------------------------------------
+   Page background gradient
+   ---------------------------------------------------------- */
+div[data-region="mainpage"] {
+    background: linear-gradient(
+        to bottom,
+        var(--mdev-primary) 0%,
+        var(--mdev-primary) 8%,
+        var(--mdev-bg-gradient-mid) 8%,
+        var(--mdev-bg-gradient-mid) 20%,
+        var(--mdev-bg-smoke) 20%,
+        var(--mdev-bg-smoke) 100%
+    );
 }
 
 /* ----------------------------------------------------------
@@ -38,15 +131,95 @@ body.mdev-is-courseview ul[data-for="course_sectionlist"] {
 body.mdev-is-courseview li[data-for="section"] {
     border: var(--mdev-border);
     border-radius: var(--mdev-radius);
-    background: #fff;
+    background: var(--mdev-bg-white);
 }
 
 body.mdev-is-courseview li[data-for="section"]:hover {
     border: var(--mdev-border-hover);
 }
 
+.course-section .section-item {
+    border: none;
+    padding: 0;
+}
+
 /* ----------------------------------------------------------
-   Activity cards (within sections)
+   Card layout: Image → Title → Description → Activities
+   (inclusive-components.design/cards)
+   ---------------------------------------------------------- */
+
+/* Card image (extracted by cardlayout.js) */
+body.mdev-is-courseview .mdev-card__image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--mdev-radius) var(--mdev-radius) 0 0;
+    display: block;
+}
+
+/* Section title */
+body.mdev-is-courseview .course-section-header {
+    margin-bottom: 0.25rem;
+}
+
+body.mdev-is-courseview .course-section-header .sectionname {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+body.mdev-is-courseview .course-section-header .sectionname a {
+    color: var(--mdev-text-dark);
+    text-decoration: none;
+}
+
+body.mdev-is-courseview .course-section-header .sectionname a:hover {
+    color: var(--mdev-accent);
+}
+
+/* Card description (extracted by cardlayout.js) */
+body.mdev-is-courseview .mdev-card__desc p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--mdev-text-secondary);
+    margin: 0;
+}
+
+/* Inner spacing for title, description, activities */
+.course-section-header,
+body.mdev-is-courseview .mdev-card__desc,
+.content.course-content-item-content.show {
+    margin: 1.2rem !important;
+}
+
+.content.course-content-item-content.show > ul {
+    margin: 0 !important;
+}
+
+/* Remove accordion collapse styling */
+body.mdev-is-courseview .content.course-content-item-content {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+body.mdev-is-courseview .content .my-3[data-for="sectioninfo"] {
+    display: none;
+}
+
+/* Fallback: summary before JS runs */
+body.mdev-is-courseview .mdev-section-summary {
+    margin-bottom: 0.5rem;
+}
+
+body.mdev-is-courseview .mdev-section-summary img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--mdev-radius);
+    object-fit: cover;
+}
+
+/* ----------------------------------------------------------
+   Activity chips (within sections)
    ---------------------------------------------------------- */
 body.mdev-is-courseview ul.section[data-for="cmlist"] {
     display: flex !important;
@@ -59,16 +232,16 @@ body.mdev-is-courseview ul.section[data-for="cmlist"] {
 
 body.mdev-is-courseview ul.section[data-for="cmlist"] > li.activity {
     border: var(--mdev-border);
-    border-radius: 20px;
+    border-radius: var(--mdev-radius-pill);
     padding: 0.25rem 0.6rem;
     margin: 0;
-    background: #f8f9fb;
+    background: var(--mdev-bg-light);
     list-style: none;
 }
 
 body.mdev-is-courseview ul.section[data-for="cmlist"] > li.activity:hover {
     border: var(--mdev-border-hover);
-    background: #f0f2f6;
+    background: var(--mdev-bg-light-hover);
 }
 
 body.mdev-is-courseview ul.section[data-for="cmlist"] > li.activity .activity-grid {
@@ -94,257 +267,111 @@ body.mdev-is-courseview ul.section[data-for="cmlist"] > li.activity .activityico
 }
 
 /* ----------------------------------------------------------
-   Custom styles for the intro page
+   Intro page accordion (<details>)
    ---------------------------------------------------------- */
-
-/* Accordion wrapper */
 .accordion {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-/* Card container */
 .card {
-  border: 1px solid #e6e8ef;
-  border-radius: 8px;
-  background: #fff;
-  overflow: hidden;
+    border: 1px solid var(--mdev-border-subtle);
+    border-radius: var(--mdev-radius-sm);
+    background: var(--mdev-bg-white);
+    overflow: hidden;
 }
 
-/* Summary (clickable header) */
 .card__summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  user-select: none;
-  background: #f8f9fb;
-  transition: background 0.15s;
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+    background: var(--mdev-bg-light);
+    transition: background 0.15s;
 }
 
 .card__summary:hover {
-  background: #f0f2f6;
+    background: var(--mdev-bg-light-hover);
 }
 
 .card__summary::-webkit-details-marker {
-  display: none;
+    display: none;
 }
 
-/* Title text */
 .card__title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0a6fe3;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mdev-accent);
 }
 
-/* Chevron icon (on summary itself) */
 .card__summary::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-right: 2px solid #0a6fe3;
-  border-bottom: 2px solid #0a6fe3;
-  transform: rotate(45deg);
-  transition: transform 0.2s;
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-right: 2px solid var(--mdev-accent);
+    border-bottom: 2px solid var(--mdev-accent);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
 }
 
-/* Rotate chevron when open */
 .card[open] > .card__summary::before {
-  transform: rotate(225deg);
+    transform: rotate(225deg);
 }
 
-/* Card body */
 .card__body {
-  border-top: 1px solid #e6e8ef;
-  padding: 20px 20px 24px;
+    border-top: 1px solid var(--mdev-border-subtle);
+    padding: 20px 20px 24px;
 }
 
-/* Text content */
 .card__content p {
-  margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #30364a;
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--mdev-text-body);
 }
 
 .card__content p:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
-/* Attribution / meta text */
 .meta {
-  margin-top: 16px;
-  font-size: 13px;
-  color: #667085;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--mdev-text-muted);
 }
 
-/* Grid layout for cards with images */
 .card__grid {
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 20px;
-  align-items: start;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+    align-items: start;
 }
 
-/* Media column */
 .card__media img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--mdev-radius-sm);
 }
 
-/* Responsive */
 @media (max-width: 860px) {
-  .card__grid {
-    grid-template-columns: 1fr;
-  }
+    .card__grid {
+        grid-template-columns: 1fr;
+    }
 }
-
 
 /* ----------------------------------------------------------
-   Extra custom styles 
+   Quick links
    ---------------------------------------------------------- */
-
-div[data-region="mainpage"] {
-  background: linear-gradient(
-    to bottom,
-    #0050ff 0%,
-    #0050ff 8%,
-    #66b3ff 8%,
-    #66b3ff 20%,
-    #ffffff 20%,
-    #ffffff 100%
-  );
-}
-
-.main-inner, .header-maxwidth, 
-.secondary-navigation .navigation .nav-tabs {
-    max-width: 100% !important;
-}
-
-.course-section .section-item {
-    border: none;
-    padding: 0
-}
-
-.breadcrumb {
-    margin-left: 0;
-}
-
-a#collapsesections, .activity-wrapper .divider , #region-main > h2 {
-    display: none;
-}
-
-.block_settings.card {
-    overflow: unset;
-}
-
-.activity-wrapper .divider{
-    display: none !important;
-}
-
-.glossarycategoryheader * , table.glossarypost.dictionary * {
-    border: none;
-}
-
-#region-main h2 {
-    margin-left: 1rem
-}
-
-.activity-item, .activity-icon {
-    padding: 0
-}
-
-body.mdev-is-courseview ul.section[data-for="cmlist"]>li.activity .activityiconcontainer img {
-    height: 30px;
-} 
-
 .mdev-quicklinks__list {
     list-style-type: none;
     line-height: 3;
-}
-
-.course-section-header, body.mdev-is-courseview .mdev-card__desc,
-.content.course-content-item-content.show {
-    margin: 1.2rem !important
-} 
-
-/* ----------------------------------------------------------
-   Card layout: Image -> Title -> Description -> Activities
-   Following inclusive card pattern (inclusive-components.design/cards)
-   ---------------------------------------------------------- */
-
-/* Card image (extracted by cardlayout.js) */
-body.mdev-is-courseview .mdev-card__image {
-    
-}
-
-body.mdev-is-courseview .mdev-card__image img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: var(--mdev-radius) var(--mdev-radius) 0 0;
-    display: block;
-}
-
-/* Section title (after image) */
-body.mdev-is-courseview .course-section-header {
-    margin-bottom: 0.25rem;
-}
-
-body.mdev-is-courseview .course-section-header .sectionname {
-    font-size: 1.1rem;
-    font-weight: 700;
-}
-
-body.mdev-is-courseview .course-section-header .sectionname a {
-    color: #1a1a2e;
-    text-decoration: none;
-}
-
-body.mdev-is-courseview .course-section-header .sectionname a:hover {
-    color: #0a6fe3;
-}
-
-/* Card description (extracted by cardlayout.js) */
-body.mdev-is-courseview .mdev-card__desc {
-    margin-bottom: 0.75rem;
-}
-
-body.mdev-is-courseview .mdev-card__desc p {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: #4a4f63;
-    margin: 0;
-}
-
-/* Remove accordion collapse styling */
-body.mdev-is-courseview .content.course-content-item-content {
-    border: none;
-    padding: 0;
-    margin: 0;
-}
-
-body.mdev-is-courseview .content .my-3[data-for="sectioninfo"] {
-    display: none;
-}
-
-/* Hide original summary container (JS removes it, but fallback) */
-body.mdev-is-courseview .mdev-section-summary {
-    margin-bottom: 0.5rem;
-}
-
-body.mdev-is-courseview .mdev-section-summary img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--mdev-radius);
-    object-fit: cover;
 }
 
 /* ----------------------------------------------------------
@@ -358,8 +385,8 @@ body.mdev-is-courseview .mdev-section-summary img {
     height: 44px;
     border: none;
     border-radius: 50%;
-    background: #0050ff;
-    color: #fff;
+    background: var(--mdev-primary);
+    color: var(--mdev-bg-white);
     font-size: 1.25rem;
     cursor: pointer;
     opacity: 0;
@@ -375,7 +402,7 @@ body.mdev-is-courseview .mdev-section-summary img {
 }
 
 .mdev-scrolltop:hover {
-    background: #003dbf;
+    background: var(--mdev-primary-hover);
 }
 
 /* ----------------------------------------------------------
@@ -390,7 +417,7 @@ body.mdev-is-courseview .mdev-section-summary img {
 .mdev-tutor__heading {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #1a1a2e;
+    color: var(--mdev-text-dark);
     margin-bottom: 1.5rem;
 }
 
@@ -406,13 +433,13 @@ body.mdev-is-courseview .mdev-section-summary img {
     border-radius: 50%;
     object-fit: cover;
     flex-shrink: 0;
-    background: #e6e8ef;
+    background: var(--mdev-border-subtle);
 }
 
 .mdev-tutor__name {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #0a6fe3;
+    color: var(--mdev-accent);
     text-decoration: none;
     display: block;
     margin-bottom: 0.5rem;
@@ -425,7 +452,7 @@ body.mdev-is-courseview .mdev-section-summary img {
 .mdev-tutor__bio p {
     font-size: 0.9rem;
     line-height: 1.65;
-    color: #30364a;
+    color: var(--mdev-text-body);
     margin: 0 0 0.75rem;
 }
 
@@ -441,8 +468,8 @@ body.mdev-is-courseview .mdev-section-summary img {
    Footer
    ---------------------------------------------------------- */
 .mdev-footer {
-    background: #1a1a2e;
-    color: #b0b3c0;
+    background: var(--mdev-bg-dark);
+    color: var(--mdev-text-light);
     padding: 2rem 0;
     margin-top: 3rem;
     font-size: 0.875rem;
@@ -460,23 +487,23 @@ body.mdev-is-courseview .mdev-section-summary img {
 }
 
 .mdev-footer__brand strong {
-    color: #fff;
+    color: var(--mdev-bg-white);
     font-size: 1rem;
     margin-right: 0.5rem;
 }
 
 .mdev-footer__links a {
-    color: #7eb8ff;
+    color: var(--mdev-accent-light);
     text-decoration: none;
 }
 
 .mdev-footer__links a:hover {
-    color: #fff;
+    color: var(--mdev-bg-white);
     text-decoration: underline;
 }
 
 .mdev-footer__copy {
-    color: #667085;
+    color: var(--mdev-text-muted);
     font-size: 0.8rem;
 }
 
