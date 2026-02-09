@@ -38,7 +38,6 @@ body.mdev-is-courseview ul[data-for="course_sectionlist"] {
 body.mdev-is-courseview li[data-for="section"] {
     border: var(--mdev-border);
     border-radius: var(--mdev-radius);
-    padding: 1rem;
     background: #fff;
 }
 
@@ -231,7 +230,7 @@ div[data-region="mainpage"] {
 
 .course-section .section-item {
     border: none;
-    padding: 0.5rem
+    padding: 0
 }
 
 .breadcrumb {
@@ -271,9 +270,72 @@ body.mdev-is-courseview ul.section[data-for="cmlist"]>li.activity .activityiconc
     line-height: 3;
 }
 
+.course-section-header, body.mdev-is-courseview .mdev-card__desc,
+.content.course-content-item-content.show {
+    margin: 1.2rem !important
+} 
+
 /* ----------------------------------------------------------
-   Section summary image (above title)
+   Card layout: Image -> Title -> Description -> Activities
+   Following inclusive card pattern (inclusive-components.design/cards)
    ---------------------------------------------------------- */
+
+/* Card image (extracted by cardlayout.js) */
+body.mdev-is-courseview .mdev-card__image {
+    
+}
+
+body.mdev-is-courseview .mdev-card__image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--mdev-radius) var(--mdev-radius) 0 0;
+    display: block;
+}
+
+/* Section title (after image) */
+body.mdev-is-courseview .course-section-header {
+    margin-bottom: 0.25rem;
+}
+
+body.mdev-is-courseview .course-section-header .sectionname {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+body.mdev-is-courseview .course-section-header .sectionname a {
+    color: #1a1a2e;
+    text-decoration: none;
+}
+
+body.mdev-is-courseview .course-section-header .sectionname a:hover {
+    color: #0a6fe3;
+}
+
+/* Card description (extracted by cardlayout.js) */
+body.mdev-is-courseview .mdev-card__desc {
+    margin-bottom: 0.75rem;
+}
+
+body.mdev-is-courseview .mdev-card__desc p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #4a4f63;
+    margin: 0;
+}
+
+/* Remove accordion collapse styling */
+body.mdev-is-courseview .content.course-content-item-content {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+body.mdev-is-courseview .content .my-3[data-for="sectioninfo"] {
+    display: none;
+}
+
+/* Hide original summary container (JS removes it, but fallback) */
 body.mdev-is-courseview .mdev-section-summary {
     margin-bottom: 0.5rem;
 }

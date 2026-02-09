@@ -17,4 +17,7 @@ function theme_mdev_simple_before_footer() {
 
     // Smooth accordion animation (pages with <details class="card">).
     $PAGE->requires->js_call_amd('theme_mdev_simple/accordion', 'init', ['details.card']);
+
+    // Card layout restructuring (course-view pages).
+    $PAGE->requires->js_call_amd('theme_mdev_simple/cardlayout', 'init');
 }
