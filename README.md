@@ -207,6 +207,10 @@ A course backup file (`backup-moon101.mbz`) is included in the project root. To 
 
 ## Screenshots
 
-> Screenshots of the working implementation are included in the submission package.
+### Course page — card-based section grid
 
+![Course page with card-based section grid, activity chips, tutor block, and branded footer](screenshots/course-page.jpeg)
 
+### Course Introduction — accordion content page
+
+![Course Introduction page with accordion sections and inline images](screenshots/course-introduction.jpeg)
