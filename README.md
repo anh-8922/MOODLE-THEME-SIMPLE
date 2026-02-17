@@ -1,6 +1,6 @@
 # MDev Simple — Moodle Theme Plugin
 
-A custom Boost child theme for Moodle 4.4+ that implements the King's Digital course prototype design. It transforms the default course view into a card-based with grid display, visually structured layout with custom navigation, section image cards, activity chips, a "Meet the Tutor" block, and a branded footer.
+A custom Boost child theme for Moodle 4.4+ that transforms the default course view into a card-based grid layout with custom navigation, section image cards, activity chips, a "Meet the Tutor" block, and a branded footer.
 
 ## Table of Contents
 
